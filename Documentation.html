@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zone Resource Management System - Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #0066cc;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        
+        .date {
+            color: #999;
+            font-size: 0.9em;
+        }
+        
+        h2 {
+            color: #0066cc;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 4px solid #0066cc;
+            padding-left: 15px;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #0080ff;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+        
+        h4 {
+            color: #333;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #c7254e;
+        }
+        
+        pre {
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #0066cc;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .diagram {
+            background-color: #f0f7ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+        
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .note strong {
+            color: #856404;
+        }
+        
+        .section-box {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .toc {
+            background-color: #f0f7ff;
+            border: 1px solid #0066cc;
+            border-radius: 4px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .toc h3 {
+            margin-top: 0;
+            color: #0066cc;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+        }
+        
+        .toc a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .flow {
+            background-color: #f0f7ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .flow-arrow {
+            display: inline-block;
+            margin: 5px 10px;
+            color: #0066cc;
+            font-weight: bold;
+        }
+        
+        .highlight {
+            background-color: #ffffcc;
+            padding: 2px 4px;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            h2 {
+                page-break-after: avoid;
+            }
+            table {
+                page-break-inside: avoid;
+            }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Zone Resource Management System</h1>
+            <p class="subtitle">Complete Technical Documentation</p>
+            <p class="date">OS Lab Final Project | January 2026</p>
+        </header>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h3>📑 Quick Navigation</h3>
+            <ul>
+                <li><a href="#overview">Project Overview</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#auth">Auth Module</a></li>
+                <li><a href="#storage">Storage Module</a></li>
+                <li><a href="#engine">Engine Module</a></li>
+                <li><a href="#dataflow">Data Flow</a></li>
+                <li><a href="#concepts">Key Concepts</a></li>
+            </ul>
+        </div>
+
+        <!-- Project Overview -->
+        <h2 id="overview">🎯 Project Overview</h2>
+        <p>This project is a <span class="highlight">Zone Resource Management System</span> designed to manage distributed computational operations across multiple zones with resource constraints (CPU limits and power budgets). It implements a multi-user approval workflow and provides two different scheduling algorithms.</p>
+        
+        <div class="section-box">
+            <h4>Key Features:</h4>
+            <ul>
+                <li>Multi-zone resource management with CPU and power constraints</li>
+                <li>Role-based access control (Admin &amp; Citizen roles)</li>
+                <li>Operation approval workflow</li>
+                <li>Two scheduling algorithms: Sequential Dispatch (FCFS) and Fair Rotation (Round Robin)</li>
+                <li>Performance metrics and resource timeline visualization</li>
+                <li>Congestion detection and reporting</li>
+            </ul>
+        </div>
+
+        <!-- Architecture -->
+        <h2 id="architecture">🏗️ Architecture Overview</h2>
+        <div class="diagram">┌─────────────────────────────────────────────────────────────┐
+│                     WEB APPLICATION                          │
+│                  (app.js, server.py, etc)                    │
+└──────────┬──────────────────────────────┬────────────────────┘
+           │                              │
+           ▼                              ▼
+    ┌──────────────┐                ┌─────────────┐
+    │  auth.py     │                │ storage.py  │
+    │(User Auth)   │                │(Data State) │
+    └──────────────┘                └─────────────┘
+           │                              │
+           └──────────────┬───────────────┘
+                          ▼
+                   ┌──────────────┐
+                   │ engine.py    │
+                   │(Scheduling)  │
+                   └──────────────┘</div>
+
+        <!-- Auth Module -->
+        <h2 id="auth">🔐 Module 1: Authentication (auth.py)</h2>
+        <p><strong>Purpose:</strong> Handles user login and token-based authentication with role-based access control.</p>
+
+        <h3>Segment 1: User Database</h3>
+        <div class="section-box">
+            <h4>Code:</h4>
+            <pre>USERS = {
+    "admin": {"password": "12345", "role": "admin"},
+    "citizen": {"password": "12345", "role": "citizen"},
+}</pre>
+            <h4>Purpose:</h4>
+            <ul>
+                <li>Stores hardcoded user credentials and role assignments</li>
+                <li><strong>Admin Role:</strong> Can approve/reject operations, manage zones, view all operations</li>
+                <li><strong>Citizen Role:</strong> Can create operations and submit requests</li>
+            </ul>
+            <div class="note">
+                <strong>⚠️ Security Note:</strong> Passwords are hardcoded in plain text. This is acceptable for university project demos but NOT for production systems.
+            </div>
+        </div>
+
+        <h3>Segment 2: Token Storage</h3>
+        <div class="section-box">
+            <h4>Code:</h4>
+            <pre>TOKENS = {}  # token -> {username, role}</pre>
+            <h4>Purpose:</h4>
+            <ul>
+                <li>In-memory session storage for logged-in users</li>
+                <li>Maps token strings to user metadata</li>
+                <li>Persists across multiple requests during a session</li>
+            </ul>
+        </div>
+
+        <h3>Segment 3: Login Function</h3>
+        <div class="section-box">
+            <h4>Function Signature:</h4>
+            <pre>def login(username: str, password: str)</pre>
+            <h4>Process Flow:</h4>
+            <ol>
+                <li>Look up user in USERS dictionary</li>
+                <li>Validate password matches stored password</li>
+                <li>Generate simple token (format: <code>username-token</code>)</li>
+                <li>Store token in TOKENS dictionary with user metadata</li>
+                <li>Return authentication response</li>
+            </ol>
+            <h4>Returns:</h4>
+            <pre>{
+  "token": "username-token",
+  "role": "admin" or "citizen",
+  "username": "username"
+}</pre>
+            <h4>Connection:</h4>
+            <p>Called by the web server when users log in via the web interface (server.py).</p>
+        </div>
+
+        <h3>Segment 4: Token Validation</h3>
+        <div class="section-box">
+            <h4>Function Signature:</h4>
+            <pre>def get_user(token: str)</pre>
+            <h4>Purpose:</h4>
+            <ul>
+                <li>Verifies if a token is valid and belongs to an authenticated user</li>
+                <li>Retrieves user information from session</li>
+            </ul>
+            <h4>Returns:</h4>
+            <ul>
+                <li>User metadata: <code>{"username": "...", "role": "..."}</code></li>
+                <li><code>None</code> if token is invalid/expired</li>
+            </ul>
+            <h4>Connection:</h4>
+            <p>Called by the server to verify that incoming API requests are from authenticated users.</p>
+        </div>
+
+        <!-- Storage Module -->
+        <h2 id="storage">💾 Module 2: Data Storage (storage.py)</h2>
+        <p><strong>Purpose:</strong> Central data store managing zones, operations, and the approval workflow. Acts as the system's database.</p>
+
+        <h3>Global State</h3>
+        <div class="section-box">
+            <pre>zones = {}          # Main storage: zone_id → zone object
+next_op_id = 1      # Counter for generating unique operation IDs</pre>
+        </div>
+
+        <h3>Segment 1: Zone Creation</h3>
+        <div class="section-box">
+            <h4>Function:</h4>
+            <pre>def create_zone(zone_id, cpu_limit, power_total)</pre>
+            <h4>Input Parameters:</h4>
+            <ul>
+                <li><code>zone_id</code>: Unique identifier for the zone</li>
+                <li><code>cpu_limit</code>: Maximum CPU percentage available (%)</li>
+                <li><code>power_total</code>: Maximum power budget (units)</li>
+            </ul>
+            <h4>Zone Structure Created:</h4>
+            <pre>{
+  "zone_id": "zone_1",
+  "cpu_limit": 100,                    # CPU constraint (%)
+  "power_total": 500,                  # Power constraint (units)
+  "power_used": 0,                     # Current power usage
+  "operations": [],                    # Queue of operations
+  "last_run": None                     # Metadata about last execution
+}</pre>
+            <h4>Output:</h4>
+            <ul>
+                <li>Returns <code>(True, "Zone created")</code> on success</li>
+                <li>Returns <code>(False, "Zone already exists")</code> if zone_id already used</li>
+            </ul>
+            <h4>Connection:</h4>
+            <p>Called by admin via web interface to set up new computational zones.</p>
+        </div>
+
+        <h3>Segment 2: Zone Retrieval</h3>
+        <div class="section-box">
+            <h4>Functions:</h4>
+            <pre>def list_zones()           # Get all zones
+def get_zone(zone_id)      # Get single zone</pre>
+            <h4>Purpose:</h4>
+            <ul>
+                <li><code>list_zones()</code>: Returns list of all zones</li>
+                <li><code>get_zone()</code>: Returns specific zone object or None</li>
+            </ul>
+            <h4>Connection:</h4>
+            <p>Used by the web server to fetch zone data for display in dashboards and dropdowns.</p>
+        </div>
+
+        <h3>Segment 3: Operation Submission</h3>
+        <div class="section-box">
+            <h4>Function:</h4>
+            <pre>def add_operation(zone_id, created_by, op_type, arrival, duration, power)</pre>
+            <h4>Input Parameters:</h4>
+            <ul>
+                <li><code>zone_id</code>: Which zone to add operation to</li>
+                <li><code>created_by</code>: Username (citizen) submitting the operation</li>
+                <li><code>op_type</code>: Type of operation (e.g., "compute", "io", "storage")</li>
+                <li><code>arrival</code>: When operation arrives (time unit)</li>
+                <li><code>duration</code>: How long operation takes (time units)</li>
+                <li><code>power</code>: Power requirement (units)</li>
+            </ul>
+            <h4>Process:</h4>
+            <ol>
+                <li>Validate zone exists</li>
+                <li>Create operation object with unique <code>op_id</code></li>
+                <li>Add operation to zone's operations list</li>
+                <li>Increment global <code>next_op_id</code> counter</li>
+            </ol>
+            <h4>Operation Structure Created:</h4>
+            <pre>{
+  "op_id": 1,
+  "created_by": "citizen",
+  "type": "compute",
+  "arrival": 10,
+  "duration": 5,
+  "power": 50,
+  "status": "QUEUED",                  # QUEUED / CONGESTED / FINISHED
+  "approval_status": "PENDING"         # PENDING / APPROVED / REJECTED
+}</pre>
+            <h4>Output:</h4>
+            <pre>(True, "Operation submitted", {operation_object})</pre>
+            <h4>Connection:</h4>
+            <p>Called by citizens via web interface to submit operations for execution.</p>
+        </div>
+
+        <h3>Segment 4: Approval Workflow</h3>
+        <div class="section-box">
+            <h4>Functions:</h4>
+            <pre>def approve_operation(zone_id, op_id)
+def reject_operation(zone_id, op_id, reason="")</pre>
+            <h4>Purpose:</h4>
+            <p>Implement admin review and approval/rejection workflow for operations before scheduling.</p>
+            <h4>Process:</h4>
+            <ol>
+                <li>Find operation in zone by op_id</li>
+                <li>Verify approval_status is PENDING</li>
+                <li>Change to APPROVED or REJECTED</li>
+                <li>For rejection, optionally store rejection reason</li>
+            </ol>
+            <h4>Returns:</h4>
+            <ul>
+                <li>Success: <code>(True, "Operation OP-X approved/rejected")</code></li>
+                <li>Error: <code>(False, error_message)</code></li>
+            </ul>
+            <h4>Connection:</h4>
+            <p>Called by admin before operations can be scheduled. Only APPROVED operations will be processed by scheduling algorithms.</p>
+        </div>
+
+        <h3>Segment 5: Runtime Reset</h3>
+        <div class="section-box">
+            <h4>Function:</h4>
+            <pre>def reset_zone_runtime(zone_id)</pre>
+            <h4>Purpose:</h4>
+            <p>Reset zone state after a scheduling run to prepare for next execution.</p>
+            <h4>Actions Performed:</h4>
+            <ul>
+                <li>Clear <code>power_used</code> counter to 0</li>
+                <li>Reset all operations to "QUEUED" status</li>
+                <li>Clear <code>last_run</code> data</li>
+            </ul>
+            <h4>Connection:</h4>
+            <p>Called after scheduling execution to clean up state for the next scheduling run.</p>
+        </div>
+
+        <h3>Segment 6: Operation Query &amp; Filtering</h3>
+        <div class="section-box">
+            <h4>Function:</h4>
+            <pre>def list_operations(zone_id=None, created_by=None)</pre>
+            <h4>Input Parameters (Optional):</h4>
+            <ul>
+                <li><code>zone_id=None</code>: Filter to specific zone (None means all zones)</li>
+                <li><code>created_by=None</code>: Filter to specific user (None means all users)</li>
+            </ul>
+            <h4>Output:</h4>
+            <p>Sorted list of operations, each enriched with <code>zone_id</code> field:</p>
+            <pre>[
+  {...operation_data..., "zone_id": "zone_1"},
+  {...operation_data..., "zone_id": "zone_1"},
+  ...
+]</pre>
+            <h4>Sorting:</h4>
+            <p>Stable sort by arrival time first, then by op_id</p>
+            <h4>Connection:</h4>
+            <p>Used by UI to display filtered lists of operations for dashboard views.</p>
+        </div>
+
+        <!-- Engine Module -->
+        <h2 id="engine">⚙️ Module 3: Scheduling Engine (engine.py)</h2>
+        <p><strong>Purpose:</strong> Implements two different task scheduling strategies to process operations within resource constraints.</p>
+
+        <h3>Shared Utility Function</h3>
+        <div class="section-box">
+            <h4>Function:</h4>
+            <pre>def _build_resource_timeline(timeline_blocks, cpu_limit)</pre>
+            <h4>Input:</h4>
+            <ul>
+                <li><code>timeline_blocks</code>: Timeline events (start/finish with power data)</li>
+                <li><code>cpu_limit</code>: CPU limit percentage</li>
+            </ul>
+            <h4>Output:</h4>
+            <pre>{
+  "resource": [
+    {"time": 0, "power_used": 50, "cpu_used": 100},
+    {"time": 5, "power_used": 0, "cpu_used": 0},
+    ...
+  ],
+  "peak_power": 50
+}</pre>
+            <h4>Purpose:</h4>
+            <p>Generate resource usage visualization data showing power and CPU usage over time. Used by both scheduling algorithms.</p>
+        </div>
+
+        <h3>Algorithm 1: Sequential Dispatch (FCFS)</h3>
+        <div class="section-box">
+            <h4>Function:</h4>
+            <pre>def sequential_dispatch(ops, power_total, cpu_limit)</pre>
+            <h4>Scheduling Strategy: First Come First Served</h4>
+            <div class="diagram">Operation A    Operation B    Operation C
+[====]         [====]         [====]
+Time ─────────────────────────────────→</div>
+            <h4>Process Flow:</h4>
+            <ol>
+                <li><strong>Filter:</strong> Only processes operations with <code>approval_status == "APPROVED"</code></li>
+                <li><strong>Sort:</strong> Orders by arrival time, then operation ID (FCFS)</li>
+                <li><strong>Schedule:</strong> Each operation runs one after another
+                    <ul>
+                        <li>If current_time &lt; operation_arrival, wait until arrival</li>
+                        <li>Operation runs for its full duration</li>
+                        <li>Next operation starts immediately after previous finishes</li>
+                    </ul>
+                </li>
+                <li><strong>Congestion Check:</strong> If operation power &gt; power_total, mark as CONGESTED</li>
+            </ol>
+            <h4>Metrics Calculated:</h4>
+            <ul>
+                <li><code>delay</code>: Wait time from arrival to start = (start_time - arrival_time)</li>
+                <li><code>completion_time</code>: Total time from arrival to finish = (finish_time - arrival_time)</li>
+                <li><code>avg_delay</code>: Average wait across all operations</li>
+                <li><code>avg_completion</code>: Average total completion time</li>
+            </ul>
+            <h4>Output Structure:</h4>
+            <pre>{
+  "finished": [...],              # Successfully completed operations
+  "congested": [...],             # Operations exceeding power limit
+  "avg_delay": 3.5,              # Average wait time
+  "avg_completion": 8.5,         # Average completion time
+  "timeline": [...],              # Execution timeline (Gantt chart data)
+  "resource_timeline": [...],     # Power/CPU usage over time
+  "peak_power_used": 100          # Maximum power used at any time
+}</pre>
+            <h4>Use Case:</h4>
+            <p>When fairness in arrival-order processing is the priority. Guarantees that earlier arrivals are served first.</p>
+            <h4>Advantages:</h4>
+            <ul>
+                <li>Simple and predictable</li>
+                <li>Fair to early arrivals</li>
+                <li>Minimizes context switching overhead</li>
+            </ul>
+            <h4>Disadvantages:</h4>
+            <ul>
+                <li>Long tasks can delay short tasks (convoy effect)</li>
+                <li>Poor responsiveness for interactive workloads</li>
+            </ul>
+        </div>
+
+        <h3>Algorithm 2: Fair Rotation Mode (Round Robin)</h3>
+        <div class="section-box">
+            <h4>Function:</h4>
+            <pre>def fair_rotation_mode(ops, quantum, power_total, cpu_limit)</pre>
+            <h4>Scheduling Strategy: Time-Slice Round Robin</h4>
+            <div class="diagram">Op A  Op B  Op C  Op A  Op B  Op C  Op A
+[===][===][===][===][===][===][===]
+Time ───────────────────────────────→
+Quantum: each time slice</div>
+            <h4>Input Parameters:</h4>
+            <ul>
+                <li><code>ops</code>: Operations to schedule</li>
+                <li><code>quantum</code>: Time slice for each turn (round-robin quantum)</li>
+                <li><code>power_total</code>: Maximum power available</li>
+                <li><code>cpu_limit</code>: CPU limit per zone</li>
+            </ul>
+            <h4>Process Flow:</h4>
+            <ol>
+                <li><strong>Filter:</strong> Only processes APPROVED operations</li>
+                <li><strong>Validate Quantum:</strong> If quantum ≤ 0, defaults to 1</li>
+                <li><strong>Congestion Check:</strong> Operations exceeding power_total marked as CONGESTED</li>
+                <li><strong>Ready Queue:</strong> Creates queue of processable operations</li>
+                <li><strong>Round Robin Execution:</strong>
+                    <ul>
+                        <li>Uses <code>deque</code> (double-ended queue) for circular scheduling</li>
+                        <li>Each operation gets <code>quantum</code> time units per turn</li>
+                        <li>If operation not finished after quantum, goes back to end of queue</li>
+                        <li>Operations arriving during execution added to queue</li>
+                        <li>Continues until all operations complete</li>
+                    </ul>
+                </li>
+                <li><strong>Tracking:</strong>
+                    <ul>
+                        <li><code>first_start</code>: Records when operation first starts (for delay)</li>
+                        <li><code>finish_time</code>: Records completion time</li>
+                    </ul>
+                </li>
+            </ol>
+            <h4>Metrics Calculated:</h4>
+            <ul>
+                <li><code>delay</code>: Time from arrival to FIRST execution = (first_start - arrival)</li>
+                <li><code>completion_time</code>: Total time from arrival to finish = (finish_time - arrival)</li>
+                <li>Delay is NOT affected by preemptions (time sliced away)</li>
+            </ul>
+            <h4>Output:</h4>
+            <p>Same structure as Sequential Dispatch (above)</p>
+            <h4>Use Case:</h4>
+            <p>When fairness and responsiveness are priorities. Prevents any single operation from starving others.</p>
+            <h4>Advantages:</h4>
+            <ul>
+                <li>Better responsiveness for all operations</li>
+                <li>Prevents starvation (no operation waits indefinitely)</li>
+                <li>More fair time allocation</li>
+                <li>Good for interactive/mixed workloads</li>
+            </ul>
+            <h4>Disadvantages:</h4>
+                <li>More context switching overhead</li>
+                <li>Longer operations take more total time</li>
+                <li>Larger memory overhead for tracking state</li>
+            </ul>
+        </div>
+
+        <!-- Data Flow -->
+        <h2 id="dataflow">🔄 Data Flow & User Journeys</h2>
+
+        <h3>Journey 1: Citizen Submitting Operation</h3>
+        <div class="flow">
+        citizen logs in<br/>
+        <span class="flow-arrow">↓</span><br/>
+        auth.login() validates credentials<br/>
+        <span class="flow-arrow">↓</span><br/>
+        auth.get_user() validates token on each request<br/>
+        <span class="flow-arrow">↓</span><br/>
+        storage.add_operation() creates operation<br/>
+        <span class="flow-arrow">↓</span><br/>
+        Operation stored with:<br/>
+        - status = "QUEUED"<br/>
+        - approval_status = "PENDING"<br/>
+        <span class="flow-arrow">↓</span><br/>
+        Operation waits for admin approval
+        </div>
+
+        <h3>Journey 2: Admin Reviewing Operations</h3>
+        <div class="flow">
+        admin logs in<br/>
+        <span class="flow-arrow">↓</span><br/>
+        storage.list_operations() fetches pending ops<br/>
+        <span class="flow-arrow">↓</span><br/>
+        Admin views operations in dashboard<br/>
+        <span class="flow-arrow">↓</span><br/>
+        Admin clicks approve/reject<br/>
+        <span class="flow-arrow">↓</span><br/>
+        storage.approve_operation() or reject_operation()<br/>
+        <span class="flow-arrow">↓</span><br/>
+        approval_status changed to "APPROVED" or "REJECTED"
+        </div>
+
+        <h3>Journey 3: Running Scheduling Algorithm</h3>
+        <div class="flow">
+        admin clicks "Run Scheduling"<br/>
+        <span class="flow-arrow">↓</span><br/>
+        storage.get_zone(zone_id) fetches zone<br/>
+        <span class="flow-arrow">↓</span><br/>
+        storage.list_operations(zone_id) gets all ops<br/>
+        <span class="flow-arrow">↓</span><br/>
+        engine.sequential_dispatch() OR engine.fair_rotation_mode()<br/>
+        <span class="flow-arrow">↓</span><br/>
+        Only APPROVED operations processed<br/>
+        <span class="flow-arrow">↓</span><br/>
+        Returns: timeline, metrics, congested ops<br/>
+        <span class="flow-arrow">↓</span><br/>
+        Results displayed in UI charts/graphs<br/>
+        <span class="flow-arrow">↓</span><br/>
+        storage.reset_zone_runtime() clears state
+        </div>
+
+        <!-- Key Concepts -->
+        <h2 id="concepts">📚 Key Concepts &amp; Definitions</h2>
+
+        <h3>Operation States</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>State</th>
+                    <th>Meaning</th>
+                    <th>When Used</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>QUEUED</strong></td>
+                    <td>Submitted and waiting to run</td>
+                    <td>After citizen submits, before scheduling</td>
+                </tr>
+                <tr>
+                    <td><strong>CONGESTED</strong></td>
+                    <td>Cannot run (power requirement exceeds zone limit)</td>
+                    <td>During scheduling, if power > power_total</td>
+                </tr>
+                <tr>
+                    <td><strong>FINISHED</strong></td>
+                    <td>Successfully executed</td>
+                    <td>After scheduling completes</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Approval States</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>State</th>
+                    <th>Meaning</th>
+                    <th>Next Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>PENDING</strong></td>
+                    <td>Awaiting admin review</td>
+                    <td>Admin approves or rejects</td>
+                </tr>
+                <tr>
+                    <td><strong>APPROVED</strong></td>
+                    <td>Approved by admin</td>
+                    <td>Can be processed by scheduler</td>
+                </tr>
+                <tr>
+                    <td><strong>REJECTED</strong></td>
+                    <td>Rejected by admin</td>
+                    <td>Will NOT be scheduled</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Resource Constraints</h3>
+        <ul>
+            <li><strong>CPU Limit:</strong> Percentage of CPU available per zone (0-100%)</li>
+            <li><strong>Power Total:</strong> Total power budget for zone (in units)</li>
+            <li><strong>Congestion:</strong> Operations that require more power than power_total become CONGESTED and cannot run</li>
+        </ul>
+
+        <h3>Performance Metrics</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Definition</th>
+                    <th>Lower is Better</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Average Delay</strong></td>
+                    <td>How long operations wait before starting</td>
+                    <td>Yes ✓</td>
+                </tr>
+                <tr>
+                    <td><strong>Average Completion Time</strong></td>
+                    <td>Total time from submission to completion</td>
+                    <td>Yes ✓</td>
+                </tr>
+                <tr>
+                    <td><strong>Peak Power Used</strong></td>
+                    <td>Maximum instantaneous power consumption</td>
+                    <td>Yes ✓</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Technology Stack -->
+        <h2>🛠️ Technology Stack</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Backend</td>
+                    <td>Python (Flask)</td>
+                    <td>REST API server</td>
+                </tr>
+                <tr>
+                    <td>Frontend</td>
+                    <td>HTML/JavaScript</td>
+                    <td>Web interface</td>
+                </tr>
+                <tr>
+                    <td>Authentication</td>
+                    <td>Token-based (auth.py)</td>
+                    <td>User session management</td>
+                </tr>
+                <tr>
+                    <td>Storage</td>
+                    <td>In-memory dictionaries</td>
+                    <td>Data persistence (per session)</td>
+                </tr>
+                <tr>
+                    <td>Algorithms</td>
+                    <td>Python collections.deque</td>
+                    <td>Queue-based scheduling</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Summary -->
+        <h2>📊 Module Summary</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>File</th>
+                    <th>Purpose</th>
+                    <th>Key Functions</th>
+                    <th>Data Managed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>auth.py</strong></td>
+                    <td>User authentication &amp; authorization</td>
+                    <td>login(), get_user()</td>
+                    <td>Users, Tokens</td>
+                </tr>
+                <tr>
+                    <td><strong>storage.py</strong></td>
+                    <td>Data persistence &amp; workflow</td>
+                    <td>create_zone(), add_operation(), approve_operation(), list_operations()</td>
+                    <td>Zones, Operations</td>
+                </tr>
+                <tr>
+                    <td><strong>engine.py</strong></td>
+                    <td>Task scheduling algorithms</td>
+                    <td>sequential_dispatch(), fair_rotation_mode()</td>
+                    <td>Execution metrics &amp; timelines</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <footer>
+            <p><strong>Zone Resource Management System</strong> | OS Lab Final Project</p>
+            <p>Documentation Generated: January 2026</p>
+            <p>For questions or clarifications, refer to the source code comments.</p>
+        </footer>
+    </div>
+</body>
+</html>
